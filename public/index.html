@@ -25,12 +25,17 @@
             <input id="sizePicker" type="range" min="2" max="28" value="6" />
           </label>
 
+          <button id="undoButton" type="button" disabled>Deshacer</button>
+          <button id="redoButton" type="button" disabled>Rehacer</button>
           <button id="clearButton" type="button">Limpiar</button>
         </section>
       </header>
 
       <section class="canvasShell">
-        <canvas id="board" aria-label="Lienzo compartido"></canvas>
+        <div class="boardWrapper">
+          <canvas id="board" aria-label="Lienzo compartido"></canvas>
+          <div id="cursorLayer" aria-hidden="true"></div>
+        </div>
       </section>
     </main>
 

@@ -27,6 +27,12 @@ http://localhost:3000
 
 Para probar la colaboracion en tiempo real, abre la misma URL en dos ventanas o dos navegadores. Cuando una persona dibuja en el canvas, las coordenadas se envian al servidor por WebSocket y se retransmiten a los demas clientes conectados.
 
+## Funciones de colaboracion
+
+- Estado al conectar: el servidor mantiene un historial de acciones y lo envia a cada cliente nuevo (para ver dibujos anteriores a su ingreso).
+- Cursores remotos: al mover el mouse sobre el lienzo, la posicion se comparte con los demas y se muestra como un marcador de color por usuario.
+- Deshacer / Rehacer: cada usuario solo puede deshacer o rehacer sus propios trazos.
+
 ## Archivos principales
 
 - `server.js`: servidor Express y eventos de Socket.IO.
