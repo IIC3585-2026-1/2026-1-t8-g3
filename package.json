@@ -1,0 +1,23 @@
+{
+  "name": "pizarra-colaborativa",
+  "version": "1.0.0",
+  "description": "Base para una pizarra colaborativa en tiempo real con canvas y Socket.IO.",
+  "main": "server.js",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "canvas",
+    "websocket",
+    "socket.io",
+    "pizarra"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.3",
+    "socket.io": "^4.7.5"
+  }
+}

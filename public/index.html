@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pizarra colaborativa</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="toolbar">
+        <section class="brand" aria-label="Estado de la pizarra">
+          <h1>Pizarra colaborativa</h1>
+          <p><span id="userCount">1</span> usuario(s) conectado(s)</p>
+        </section>
+
+        <section class="controls" aria-label="Herramientas de dibujo">
+          <label>
+            Color
+            <input id="colorPicker" type="color" value="#ef4444" />
+          </label>
+
+          <label>
+            Grosor
+            <input id="sizePicker" type="range" min="2" max="28" value="6" />
+          </label>
+
+          <button id="clearButton" type="button">Limpiar</button>
+        </section>
+      </header>
+
+      <section class="canvasShell">
+        <canvas id="board" aria-label="Lienzo compartido"></canvas>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
