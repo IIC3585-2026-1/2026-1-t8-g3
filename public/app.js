@@ -7,6 +7,7 @@ const sizePicker = document.querySelector("#sizePicker");
 const clearButton = document.querySelector("#clearButton");
 const undoButton = document.querySelector("#undoButton");
 const redoButton = document.querySelector("#redoButton");
+const downloadButton = document.querySelector("#downloadButton");
 const userCount = document.querySelector("#userCount");
 const cursorLayer = document.querySelector("#cursorLayer");
 
@@ -70,6 +71,30 @@ function replayActions() {
       drawLine(points[i - 1], points[i]);
     }
   }
+}
+
+function downloadCanvas() {
+  const exportCanvas = document.createElement("canvas");
+  const exportContext = exportCanvas.getContext("2d");
+
+  exportCanvas.width = canvas.width;
+  exportCanvas.height = canvas.height;
+  exportContext.fillStyle = "#ffffff";
+  exportContext.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+  exportContext.drawImage(canvas, 0, 0);
+
+  exportCanvas.toBlob((blob) => {
+    if (!blob) return;
+
+    const link = document.createElement("a");
+    const date = new Date().toISOString().slice(0, 10);
+    const objectUrl = URL.createObjectURL(blob);
+
+    link.href = objectUrl;
+    link.download = `pizarra-${date}.png`;
+    link.click();
+    URL.revokeObjectURL(objectUrl);
+  }, "image/png");
 }
 
 function startDrawing(event) {
@@ -173,6 +198,8 @@ undoButton.addEventListener("click", () => {
 redoButton.addEventListener("click", () => {
   socket.emit("history:redo");
 });
+
+downloadButton.addEventListener("click", downloadCanvas);
 
 socket.on("draw:start", ({ userId, point }) => {
   remotePoints.set(userId, point);

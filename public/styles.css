@@ -77,7 +77,8 @@ input {
 
 #clearButton,
 #undoButton,
-#redoButton {
+#redoButton,
+#downloadButton {
   min-height: 2.5rem;
   padding: 0 1rem;
   border: 0;
@@ -90,13 +91,22 @@ input {
 
 #clearButton:hover,
 #undoButton:not(:disabled):hover,
-#redoButton:not(:disabled):hover {
+#redoButton:not(:disabled):hover,
+#downloadButton:hover {
   background: #26344f;
 }
 
 #undoButton,
 #redoButton {
   background: #475569;
+}
+
+#downloadButton {
+  background: #2563eb;
+}
+
+#downloadButton:hover {
+  background: #1d4ed8;
 }
 
 #undoButton:disabled,

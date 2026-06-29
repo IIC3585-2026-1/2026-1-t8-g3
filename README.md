@@ -32,6 +32,7 @@ Para probar la colaboracion en tiempo real, abre la misma URL en dos ventanas o 
 - Estado al conectar: el servidor mantiene un historial de acciones y lo envia a cada cliente nuevo (para ver dibujos anteriores a su ingreso).
 - Cursores remotos: al mover el mouse sobre el lienzo, la posicion se comparte con los demas y se muestra como un marcador de color por usuario.
 - Deshacer / Rehacer: cada usuario solo puede deshacer o rehacer sus propios trazos.
+- Exportar PNG: descarga una copia de la pizarra con fondo blanco sin modificar el lienzo compartido.
 
 ## Archivos principales
 
